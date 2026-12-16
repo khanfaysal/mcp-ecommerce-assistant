@@ -388,41 +388,41 @@ function createServer(): McpServer {
             content: {
               type: "text",
               text: `Find products in the ${category} category.
-Analyze their prices and features.
-Recommend the most suitable products to the customer.
-Explain why each product is recommended.`,
+        Analyze their prices and features.
+        Recommend the most suitable products to the customer.
+        Explain why each product is recommended.`,
+                    },
+                  },
+                ],
+              };
             },
-          },
-        ],
-      };
-    },
-  );
+          );
 
-  // Register Product Comparison Prompt
-  server.registerPrompt(
-    "product-comparison",
-    {
-      title: "Product Comparison",
-      description: "Compare products based on category and budget.",
-      argsSchema: {
-        category: z.string().describe("Product category"),
-        budget: z.string().describe("Maximum budget"),
-      },
-    },
-    async ({ category, budget }) => {
-      return {
-        messages: [
-          {
-            role: "user",
-            content: {
-              type: "text",
-              text: `Compare products in the ${category} category.
+          // Register Product Comparison Prompt
+          server.registerPrompt(
+            "product-comparison",
+            {
+              title: "Product Comparison",
+              description: "Compare products based on category and budget.",
+              argsSchema: {
+                category: z.string().describe("Product category"),
+                budget: z.string().describe("Maximum budget"),
+              },
+            },
+            async ({ category, budget }) => {
+              return {
+                messages: [
+                  {
+                    role: "user",
+                    content: {
+                      type: "text",
+                      text: `Compare products in the ${category} category.
 
-The customer's maximum budget is ${budget}.
+        The customer's maximum budget is ${budget}.
 
-Analyze product prices, features, and value for money.
-Identify the best options within the budget.
-Recommend the best product and explain why.`,
+        Analyze product prices, features, and value for money.
+        Identify the best options within the budget.
+        Recommend the best product and explain why.`,
             },
           },
         ],
